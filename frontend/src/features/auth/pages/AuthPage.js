@@ -21,7 +21,7 @@ const AuthPage = () => {
   const [isLoginMode, setIsLoginMode] = useState(true);
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
 
-  const { formState, inputHandler, setFormData, resetForm } = useForm(
+  const { formState, inputHandler, setFormData } = useForm(
     {
       // Initial state structure
       email: { value: "", isValid: false, isTouched: false },

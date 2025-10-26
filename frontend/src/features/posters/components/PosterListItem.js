@@ -1,5 +1,5 @@
 // src/features/posters/components/PosterListItem.js
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import PropTypes from "prop-types";
 
 import { useAuth } from "../../../hooks/useAuth";
@@ -23,7 +23,7 @@ const PosterListItem = (props) => {
     creatorId,
     onDelete,
   } = props;
-  const { userId, token } = useAuth(); // Get current user ID and token
+  const { userId } = useAuth(); // Get current user ID
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
 
   const [showTrailerModal, setShowTrailerModal] = useState(false);
