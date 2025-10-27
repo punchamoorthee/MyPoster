@@ -33,71 +33,9 @@ const ProtectedRoute = ({ children }) => {
   return isLoggedIn ? children : <Navigate to="/auth" replace />;
 };
 
-// Helper component for public routes (redirect if logged in) - Optional
-const PublicRoute = ({ children }) => {
-  const { isLoggedIn } = useAuth();
-  return !isLoggedIn ? children : <Navigate to="/" replace />;
-};
 
 function AppRoutes() {
   const { isLoggedIn } = useAuth(); // Use hook inside component needing auth status
-
-  // Define routes based on login status
-  let routes;
-  if (isLoggedIn) {
-    routes = (
-      <>
-        <Route path="/" element={<UsersPage />} />
-        <Route
-          path="/users/:userId/posters"
-          element={<UserPostersPage />}
-        />{" "}
-        {/* Match backend route param */}
-        <Route
-          path="/posters/new"
-          element={
-            <ProtectedRoute>
-              <NewPosterPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/posters/edit/:posterId"
-          element={
-            <ProtectedRoute>
-              <UpdatePosterPage />
-            </ProtectedRoute>
-          }
-        />{" "}
-        {/* Use a clear edit path */}
-        <Route path="/auth" element={<Navigate to="/" replace />} />{" "}
-        {/* Redirect logged-in users from /auth */}
-        <Route path="*" element={<Navigate to="/" replace />} />{" "}
-        {/* Catch all */}
-      </>
-    );
-  } else {
-    routes = (
-      <>
-        <Route path="/" element={<UsersPage />} />
-        <Route
-          path="/users/:userId/posters"
-          element={<UserPostersPage />}
-        />{" "}
-        {/* Publicly viewable */}
-        {/* Use PublicRoute helper if desired */}
-        {/* <Route path="/auth" element={ <PublicRoute><AuthPage /></PublicRoute> } /> */}
-        <Route path="/auth" element={<AuthPage />} />
-        {/* Redirect unauthenticated users trying to access protected routes */}
-        <Route path="/posters/new" element={<Navigate to="/auth" replace />} />
-        <Route
-          path="/posters/edit/:posterId"
-          element={<Navigate to="/auth" replace />}
-        />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </>
-    );
-  }
 
   return (
     <main className={styles.mainContent}>
@@ -108,7 +46,30 @@ function AppRoutes() {
           </div>
         }
       >
-        <Routes>{routes}</Routes>
+        <Routes>
+          <Route path="/" element={<UsersPage />} />
+          <Route path="/users/:userId/posters" element={<UserPostersPage />} />
+          <Route path="/auth" element={isLoggedIn ? <Navigate to="/" replace /> : <AuthPage />} />
+
+          <Route
+            path="/posters/new"
+            element={
+              <ProtectedRoute>
+                <NewPosterPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/posters/edit/:posterId"
+            element={
+              <ProtectedRoute>
+                <UpdatePosterPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </Suspense>
     </main>
   );

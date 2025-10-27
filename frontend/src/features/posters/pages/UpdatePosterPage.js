@@ -1,12 +1,10 @@
 // src/features/posters/pages/UpdatePosterPage.js
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import PropTypes from "prop-types";
 
 import { useForm } from "../../../hooks/useForm";
 import { useHttpClient } from "../../../hooks/useHttpClient";
 import { useAuth } from "../../../hooks/useAuth";
-import Input from "../../../components/Input/Input";
 import Button from "../../../components/Button/Button";
 import Card from "../../../components/Card/Card";
 import ErrorModal from "../../../components/Modal/ErrorModal";
@@ -17,7 +15,7 @@ import styles from "./UpdatePosterPage.module.css"; // Use dedicated CSS module
 const UpdatePosterPage = () => {
   const { posterId } = useParams();
   const navigate = useNavigate();
-  const { userId, token } = useAuth();
+  const { userId } = useAuth();
   const {
     isLoading: isLoadingPoster,
     error: loadError,

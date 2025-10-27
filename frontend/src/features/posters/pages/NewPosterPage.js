@@ -1,12 +1,10 @@
 // src/features/posters/pages/NewPosterPage.js
-import React, { useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
-import PropTypes from "prop-types";
 
 import { useForm } from "../../../hooks/useForm";
 import { useHttpClient } from "../../../hooks/useHttpClient";
 import { useAuth } from "../../../hooks/useAuth"; // Use the hook
-import Input from "../../../components/Input/Input"; // Correct path
 import Button from "../../../components/Button/Button"; // Correct path
 import ErrorModal from "../../../components/Modal/ErrorModal"; // Correct path
 import LoadingSpinner from "../../../components/UI/LoadingSpinner"; // Create this component
@@ -23,9 +21,9 @@ const initialFormState = {
 };
 
 const NewPosterPage = () => {
-  const { userId, token } = useAuth(); // Get auth details via hook
+  const { userId } = useAuth(); // Get auth details via hook
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
-  const { formState, inputHandler, setFormData, touchHandler } = useForm(
+  const { formState, inputHandler } = useForm(
     initialFormState,
     false
   ); // Pass initial state
